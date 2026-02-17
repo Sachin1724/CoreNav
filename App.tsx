@@ -9,14 +9,20 @@ import CTA from './components/CTA';
 import Footer from './components/Footer';
 import LiveTracking from './components/LiveTracking';
 import Services from './components/Services';
+import ProductsPage from './components/ProductsPage';
+import ProductDetailPage from './components/ProductDetailPage';
+import { PRODUCTS } from './data/products';
 
-type ViewState = 'home' | 'tracking' | 'services' | 'enterprise';
+import ReferenceImages from './components/ReferenceImages';
+
+type ViewState = 'home' | 'tracking' | 'services' | 'enterprise' | 'products' | 'product-detail' | 'reference-images';
 
 const App: React.FC = () => {
   const [droneImage, setDroneImage] = useState<string>('');
   const [enterpriseImage, setEnterpriseImage] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<ViewState>('home');
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchImages = async () => {
@@ -42,6 +48,11 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleProductSelect = (productId: string) => {
+    setSelectedProductId(productId);
+    handleNavigate('product-detail');
+  };
+
   const renderContent = () => {
     switch (view) {
       case 'tracking':
@@ -60,12 +71,24 @@ const App: React.FC = () => {
             <CTA />
           </div>
         );
+      case 'products':
+        return <ProductsPage onProductSelect={handleProductSelect} />;
+      case 'product-detail':
+        const product = PRODUCTS.find(p => p.id === selectedProductId);
+        return product ? (
+          <ProductDetailPage
+            product={product}
+            onBack={() => handleNavigate('products')}
+          />
+        ) : <ProductsPage onProductSelect={handleProductSelect} />;
+      case 'reference-images':
+        return <ReferenceImages />;
       case 'home':
       default:
         return (
           <>
             <Hero droneImage={droneImage} loading={loading} />
-            
+
             <div className="relative z-10 -mt-20 px-4 md:px-0">
               <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
                 <div className="hud-border glass-panel p-8 transform md:-translate-y-12">
@@ -98,7 +121,7 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-black text-white selection:bg-yellow-500 selection:text-black">
       <Navbar onNavigate={handleNavigate} currentView={view} />
-      
+
       <main className="transition-all duration-500">
         {renderContent()}
       </main>

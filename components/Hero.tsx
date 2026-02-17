@@ -17,9 +17,9 @@ const Hero: React.FC<HeroProps> = ({ droneImage, loading }) => {
           </div>
         ) : (
           <>
-            <img 
-              src={droneImage} 
-              alt="VAU Air Drone" 
+            <img
+              src={droneImage}
+              alt="VAYU Air Drone"
               className="w-full h-full object-cover opacity-60 scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/80" />
@@ -35,13 +35,13 @@ const Hero: React.FC<HeroProps> = ({ droneImage, loading }) => {
             <span className="h-[2px] w-12 bg-yellow-500"></span>
             <span className="text-yellow-500 font-bold tracking-[0.4em] uppercase text-xs">The Apex Predator of the Sky</span>
           </div>
-          
+
           <h1 className="text-7xl md:text-9xl font-black uppercase tracking-tighter mb-4 leading-[0.8]">
-            VAU <span className="text-yellow-500 text-glow">AIR</span>
+            VAYU <span className="text-yellow-500 text-glow">AIR</span>
           </h1>
-          
+
           <p className="text-xl md:text-2xl text-gray-300 font-light mb-12 max-w-2xl leading-relaxed border-l-4 border-yellow-500 pl-6">
-            Engineered for the elite. 4K Precision. AI Tracking. 
+            Engineered for the elite. 4K Precision. AI Tracking.
             <span className="block font-bold text-white mt-2">Made in India for the World.</span>
           </p>
 
